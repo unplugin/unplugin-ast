@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
+import { is } from 'yuku/utils'
 import { transform } from '../src/core/transform.ts'
 import { RemoveNode } from '../src/transformers.ts'
-import { ast } from '../src/yuku.ts'
 import type { OptionsResolved } from '../src/core/options.ts'
 
 test('remove node', async () => {
@@ -17,7 +17,10 @@ test('remove node', async () => {
     transformer: [
       RemoveNode(
         (node) =>
-          node.type === 'ReturnStatement' || ast.isCallOf(node, 'mutable'),
+          node.type === 'ReturnStatement' ||
+          (is.CallExpression(node) &&
+            is.Identifier(node.callee) &&
+            node.callee.name === 'mutable'),
       ),
     ],
     parserOptions: {},

@@ -1,6 +1,6 @@
 import type { Awaitable } from '@antfu/utils'
 import type { MagicStringAST } from 'magic-string-ast'
-import type { Node } from 'yuku-parser'
+import type { Node } from 'yuku'
 
 export interface TransformerParsed {
   transformer: Transformer

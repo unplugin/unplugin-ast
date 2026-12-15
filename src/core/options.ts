@@ -1,7 +1,9 @@
 import { toArray, type Arrayable } from '@antfu/utils'
 import type { Transformer } from './types.ts'
 import type { FilterPattern } from 'unplugin'
-import type { ParseOptions } from 'yuku-parser'
+import type { ParseOptions } from 'yuku'
+
+const DEFAULT_INCLUDE = /\.[jt]sx?$/
 
 export interface Options {
   /** @default [/\.[jt]sx?$/] */
@@ -25,7 +27,7 @@ export type OptionsResolved = Overwrite<
 
 export function resolveOptions(options: Options): OptionsResolved {
   return {
-    include: options.include || [/\.[jt]sx?$/],
+    include: options.include || [DEFAULT_INCLUDE],
     exclude: options.exclude || undefined,
     enforce: options.enforce || undefined,
     parserOptions: options.parserOptions || {},

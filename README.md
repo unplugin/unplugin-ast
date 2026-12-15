@@ -112,7 +112,7 @@ AST({
   // Rollup and esbuild do not support using enforce to control the order of plugins. Users need to maintain the order manually.
   enforce: undefined,
 
-  // https://yuku.fyi/parser/#options
+  // https://yuku.fyi/javascript/parse/
   parserOptions: {},
 
   // Refer to Custom Transformers belows
@@ -122,10 +122,11 @@ AST({
 
 ## Transformers
 
-AST nodes follow ESTree / TypeScript-ESTree. Yuku's typed guards, builders,
-walker, and utilities are available from the `ast` namespace, while its types
-are directly exported from `unplugin-ast/yuku`. No additional Yuku packages are
-required.
+AST nodes follow ESTree / TypeScript-ESTree. Everything from [`yuku`](https://yuku.fyi/javascript/)
+(`parse`, `walk`, `b`, `print`, and all node types) is re-exported from
+`unplugin-ast/yuku`, and the `ast` namespace bundles the typed guards (`ast.is`),
+builders (`ast.b`), walker (`ast.walk`), and utilities (`ast.unwrap`, …) from
+`yuku/utils`. No additional Yuku packages are required.
 
 ```ts
 import { ast, type CallExpression } from 'unplugin-ast/yuku'

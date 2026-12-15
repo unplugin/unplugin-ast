@@ -46,7 +46,7 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.11.2",
+      "version": "12.29.0",
       "onFail": "download"
     }
   },
@@ -56,38 +56,35 @@
     "build": "tsdown",
     "dev": "tsdown --watch",
     "test": "vitest",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsrs --fast",
     "release": "bumpp",
     "prepublishOnly": "pnpm run build"
   },
   "dependencies": {
-    "@yuku-toolchain/types": "^0.19.0",
     "magic-string-ast": "^2.1.1",
     "rolldown-string": "^0.3.1",
-    "unplugin": "^3.4.0",
-    "yuku-ast": "^0.19.0",
-    "yuku-codegen": "^0.19.0",
-    "yuku-parser": "^0.19.0"
+    "unplugin": "^3.7.0",
+    "yuku": "^0.30.2"
   },
   "inlinedDependencies": {
     "@antfu/utils": "9.3.0"
   },
   "devDependencies": {
     "@antfu/utils": "^9.3.0",
-    "@sxzz/eslint-config": "^8.7.0",
-    "@sxzz/prettier-config": "^2.3.3",
-    "@sxzz/test-utils": "^0.5.19",
-    "@types/node": "^26.6.5",
-    "@typescript/native-preview": "npm:typescript@^7.0.2",
+    "@sxzz/eslint-config": "^8.9.2",
+    "@sxzz/prettier-config": "^2.4.0",
+    "@sxzz/test-utils": "^0.5.20",
+    "@types/node": "^26.6.12",
     "bumpp": "^12.3.0",
-    "eslint": "^10.12.0",
-    "prettier": "^3.9.10",
-    "rollup": "^4.64.5",
-    "tsdown": "^0.23.1",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "rollup": "^4.71.0",
+    "tsdown": "^0.23.10",
     "tsdown-preset-sxzz": "^0.7.1",
+    "tsrs": "^7.1.0-rc.4",
     "typescript": "^6.0.3",
-    "vite": "^8.3.4",
-    "vitest": "^5.0.3"
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
   },
   "prettier": "@sxzz/prettier-config"
 }

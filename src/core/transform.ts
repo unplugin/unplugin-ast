@@ -1,29 +1,18 @@
 import { MagicString, MagicStringAST } from 'magic-string-ast'
-import { walkAsync } from 'yuku-ast'
-import {
-  langFromPath,
-  parse,
-  sourceTypeFromPath,
-  type Node,
-  type ParseOptions,
-} from 'yuku-parser'
+import { parse, print, walk, type Node, type ParseOptions } from 'yuku'
 import { useNodeRef } from './utils.ts'
 import type { OptionsResolved } from './options.ts'
 import type { Transformer, TransformerParsed } from './types.ts'
 import type { RolldownString } from 'rolldown-string'
 
+const JS_EXT_RE = /\.[cm]?[jt]sx?$/
+const QUERY_RE = /[?#].*$/
+
 function parseProgram(code: string, id: string, parserOptions: ParseOptions) {
-  const path = id.replace(/[?#].*$/, '')
-  const langFromId = langFromPath(id)
-  const sourceTypeFromId = sourceTypeFromPath(id)
-  const result = parse(code, {
-    lang: langFromId === 'js' ? langFromPath(path) : langFromId,
-    sourceType:
-      sourceTypeFromId === 'module'
-        ? sourceTypeFromPath(path)
-        : sourceTypeFromId,
-    ...parserOptions,
-  })
+  // Prefer the extension at the end of the id (e.g. `foo.vue?lang.ts`),
+  // otherwise fall back to the path without query and hash.
+  const path = JS_EXT_RE.test(id) ? id : id.replace(QUERY_RE, '')
+  const result = parse(code, { path, ...parserOptions })
   const error = result.diagnostics.find(
     (diagnostic) => diagnostic.severity === 'error',
   )
@@ -72,22 +61,24 @@ export async function transform(
   const code = source.toString()
   const program = parseProgram(code, id, options.parserOptions)
 
-  const getNodeRef = useNodeRef()
-  await walkAsync(program, {
-    async enter(node, context) {
-      for (const { transformer, nodes } of transformers) {
-        if (transformer.onNode) {
-          const bool = await transformer.onNode(
-            node,
-            context.parent,
-            context.index,
-          )
-          if (!bool) continue
-        }
-        nodes.push(getNodeRef(node))
-      }
+  const visited: [node: Node, parent: Node | null, index: number | null][] = []
+  walk(program, {
+    enter(node, context) {
+      visited.push([node, context.parent, context.index])
     },
   })
+
+  const getNodeRef = useNodeRef()
+  for (const [node, parent, index] of visited) {
+    for (const { transformer, nodes } of transformers) {
+      if (
+        transformer.onNode &&
+        !(await transformer.onNode(node, parent, index))
+      )
+        continue
+      nodes.push(getNodeRef(node))
+    }
+  }
 
   const s =
     typeof source === 'string'
@@ -111,9 +102,7 @@ export async function transform(
           newAST.start = value.start
           newAST.end = value.end
         } else {
-          const { generate } = await import('yuku-codegen')
-          const generated = generate(result)
-          let code = generated.code
+          let code = print(result).code
           if (result.type.endsWith('Expression')) code = `(${code})`
           msa.overwriteNode(value, code)
           newAST = {

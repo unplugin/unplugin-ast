@@ -1,12 +1,12 @@
 import { toArray, type Arrayable } from '@antfu/utils'
-import { unwrap } from 'yuku-ast'
+import { unwrap } from 'yuku/utils'
 import type { Transformer } from '../types.ts'
 import type {
   CallExpression,
   Expression,
   Node,
   TaggedTemplateExpression,
-} from 'yuku-parser'
+} from 'yuku'
 
 function isCallOf(
   node: Node,

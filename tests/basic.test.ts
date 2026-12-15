@@ -1,19 +1,20 @@
 import { expect, test } from 'vitest'
-import { transform } from '../src/core/transform.ts'
-import { RemoveWrapperFunction } from '../src/transformers.ts'
 import {
-  ast,
+  b,
   type Identifier,
   type NumericLiteral,
   type Program,
   type Statement,
   type StringLiteral,
-} from '../src/yuku.ts'
+} from 'yuku'
+import { is } from 'yuku/utils'
+import { transform } from '../src/core/transform.ts'
+import { RemoveWrapperFunction } from '../src/transformers.ts'
 import type { OptionsResolved } from '../src/core/options.ts'
 import type { Transformer } from '../src/core/types.ts'
 
 const changeString: Transformer<StringLiteral> = {
-  onNode: (node): node is StringLiteral => ast.is.StringLiteral(node),
+  onNode: (node): node is StringLiteral => is.StringLiteral(node),
   transform() {
     return "'Hello'"
   },
@@ -43,7 +44,7 @@ const removeFirstStatement: Transformer<Statement> = {
 }
 
 const timesTen: Transformer<NumericLiteral> = {
-  onNode: (node): node is NumericLiteral => ast.is.NumericLiteral(node),
+  onNode: (node): node is NumericLiteral => is.NumericLiteral(node),
   transform(node) {
     return String(node.value * 10)
   },
@@ -141,7 +142,7 @@ test('transform with Yuku AST', async () => {
       {
         onNode: (node): node is Identifier =>
           node.type === 'Identifier' && node.name === 'foo',
-        transform: () => ast.b.Identifier({ name: 'renamed' }),
+        transform: () => b.Identifier({ name: 'renamed' }),
       },
       overwriteVarName,
     ],
@@ -179,7 +180,7 @@ test('reports Yuku parser diagnostics', async () => {
     parserOptions: {},
   }
   await expect(transform('const =', 'foo.js', options)).rejects.toThrow(
-    "Unexpected token '=' in binding pattern",
+    "Expected an identifier or a destructuring pattern, but found '='",
   )
 })
 

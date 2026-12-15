@@ -1,5 +1,5 @@
 import type { NodeRef } from './types.ts'
-import type { Node } from 'yuku-parser'
+import type { Node } from 'yuku'
 
 export function useNodeRef(): (node: Node) => NodeRef<Node | undefined> {
   const nodeRefs: Map<Node, NodeRef<Node | undefined>> = new Map()
