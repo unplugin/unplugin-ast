@@ -46,7 +46,7 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.29.0",
+      "version": "12.31.0",
       "onFail": "download"
     }
   },
@@ -64,7 +64,7 @@
     "magic-string-ast": "^2.1.1",
     "rolldown-string": "^0.3.1",
     "unplugin": "^3.7.0",
-    "yuku": "^0.30.2"
+    "yuku": "^0.31.0"
   },
   "inlinedDependencies": {
     "@antfu/utils": "9.3.0"
